@@ -23,6 +23,15 @@ export default function CodeEditor({
   useEffect(() => {
     if (!containerRef.current) return;
 
+    // Configure Monaco environment to disable web workers for simplicity
+    if (typeof window !== 'undefined') {
+      (window as any).MonacoEnvironment = {
+        getWorker: function (moduleId: string, label: string) {
+          return undefined; // Disable web workers to avoid errors
+        }
+      };
+    }
+
     // Configure Java language features
     monaco.languages.setLanguageConfiguration("java", {
       comments: {

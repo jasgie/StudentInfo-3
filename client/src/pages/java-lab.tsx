@@ -137,7 +137,7 @@ export default function JavaLab() {
     downloadMutation.mutate(code);
   };
 
-  const completionPercentage = progress?.completionPercentage || 0;
+  const completionPercentage = (progress as any)?.completionPercentage || 0;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -230,7 +230,7 @@ export default function JavaLab() {
             {/* Step Guide */}
             <StepGuide
               steps={lastResult?.stepValidation || []}
-              currentStep={progress?.currentStep || 1}
+              currentStep={(progress as any)?.currentStep || 1}
             />
           </div>
         </div>

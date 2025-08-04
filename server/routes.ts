@@ -102,7 +102,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
       
-      const completionPercentage = Math.round((progress.completedSteps.length / 4) * 100);
+      const completionPercentage = Math.round(((progress.completedSteps?.length || 0) / 4) * 100);
       
       res.json({
         ...progress,

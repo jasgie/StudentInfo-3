@@ -30,6 +30,8 @@ export class MemStorage implements IStorage {
     const submission: CodeSubmission = {
       ...insertSubmission,
       id,
+      output: insertSubmission.output || null,
+      isSuccessful: insertSubmission.isSuccessful || null,
       createdAt: new Date(),
     };
     this.codeSubmissions.set(id, submission);
