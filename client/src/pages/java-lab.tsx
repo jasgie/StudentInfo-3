@@ -27,6 +27,8 @@ export default function JavaLab() {
   const { data: progress } = useQuery({
     queryKey: ["/api/progress", studentName],
     refetchInterval: false,
+    retry: false,
+    refetchOnWindowFocus: false,
   });
 
   // Compile and run code mutation
@@ -64,8 +66,10 @@ export default function JavaLab() {
       // Invalidate progress query to refresh progress
       queryClient.invalidateQueries({ queryKey: ["/api/progress", studentName] });
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error("Compilation error:", error);
       setIsRunning(false);
+      setOutput(error?.message || "Failed to compile code");
       toast({
         title: "Error",
         description: "Failed to compile code. Please try again.",
@@ -100,7 +104,8 @@ export default function JavaLab() {
         description: "Your Student.java file has been downloaded!",
       });
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error("Download error:", error);
       toast({
         title: "Download Failed",
         description: "Failed to download file. Please try again.",
