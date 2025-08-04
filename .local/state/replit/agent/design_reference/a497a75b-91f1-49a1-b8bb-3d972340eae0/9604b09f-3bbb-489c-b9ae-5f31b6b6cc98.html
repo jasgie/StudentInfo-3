@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java OOP Learning Lab - Student Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    'edu-blue': '#1976D2',
+                    'edu-amber': '#FFC107',
+                    'edu-green': '#4CAF50',
+                    'edu-red': '#F44336',
+                    'edu-gray': '#757575',
+                }
+            }
+        }
+    };
+    </script>
+</head>
+<body class="font-inter bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <!-- @COMPONENT: Header [title, progress indicator] -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-edu-blue p-2 rounded-lg">
+                        <i class="fas fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-semibold text-gray-900">Java OOP Learning Lab</h1>
+                        <p class="text-sm text-edu-gray">Student Class Assignment</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- @STATE: progress:number = 0 -->
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-edu-gray">Progress:</span>
+                        <div class="w-32 bg-gray-200 rounded-full h-2">
+                            <div class="bg-edu-green h-2 rounded-full w-1/4" data-bind="progress"></div>
+                        </div>
+                        <span class="text-sm font-medium text-edu-gray" data-bind="progressPercent">25%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Instructions Panel -->
+            <!-- @COMPONENT: InstructionsPanel [requirements, expected output] -->
+            <div class="lg:col-span-4">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sticky top-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-clipboard-list text-edu-blue"></i>
+                        <h2 class="text-lg font-semibold text-gray-900">Lab Instructions</h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <h3 class="font-medium text-blue-900 mb-2">📝 Your Task</h3>
+                            <p class="text-sm text-blue-800">Create a Java class named <code class="bg-blue-100 px-1 rounded">Student</code> with Object-Oriented Programming principles.</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h3 class="font-medium text-gray-900">Requirements:</h3>
+                            <!-- @MAP: requirements.map(req => ( -->
+                            <div class="flex items-start space-x-3">
+                                <div class="flex-shrink-0 w-5 h-5 bg-gray-200 rounded-full flex items-center justify-center mt-0.5">
+                                    <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                                </div>
+                                <div class="text-sm text-gray-700">
+                                    <p><strong>Class Attributes:</strong></p>
+                                    <ul class="ml-4 mt-1 space-y-1">
+                                        <li><code class="bg-gray-100 px-1 rounded">String name</code></li>
+                                        <li><code class="bg-gray-100 px-1 rounded">int age</code></li>
+                                        <li><code class="bg-gray-100 px-1 rounded">String course</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="flex-shrink-0 w-5 h-5 bg-gray-200 rounded-full flex items-center justify-center mt-0.5">
+                                    <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                                </div>
+                                <p class="text-sm text-gray-700">Add a <code class="bg-gray-100 px-1 rounded">displayInfo()</code> method</p>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="flex-shrink-0 w-5 h-5 bg-gray-200 rounded-full flex items-center justify-center mt-0.5">
+                                    <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                                </div>
+                                <p class="text-sm text-gray-700">Create object in <code class="bg-gray-100 px-1 rounded">main()</code> method</p>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <h3 class="font-medium text-green-900 mb-2">🎯 Expected Output</h3>
+                            <div class="bg-green-100 rounded p-3 font-mono text-sm text-green-800">
+                                <div>Student Name: Jastine Gatdula</div>
+                                <div>Age: 24</div>
+                                <div>Course: BSIT</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                            <h3 class="font-medium text-amber-900 mb-2">💡 Helpful Tips</h3>
+                            <ul class="text-sm text-amber-800 space-y-1">
+                                <li>• Start with the class declaration</li>
+                                <li>• Remember to make attributes private for encapsulation</li>
+                                <li>• Use <code class="bg-amber-100 px-1 rounded">System.out.println()</code> for output</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: InstructionsPanel -->
+
+            <!-- Code Editor and Output -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- Code Editor -->
+                <!-- @COMPONENT: CodeEditor [syntax highlighting, validation] -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-code text-edu-blue"></i>
+                            <h3 class="font-semibold text-gray-900">Student.java</h3>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <!-- @FUNCTIONALITY: This should validate Java syntax in real-time -->
+                            <button class="flex items-center space-x-2 px-3 py-1.5 bg-edu-green text-white rounded-lg hover:bg-green-600 transition-colors" data-event="click:runCode">
+                                <i class="fas fa-play text-sm"></i>
+                                <span class="text-sm font-medium">Run Code</span>
+                            </button>
+                            <!-- @FUNCTIONALITY: This should generate and download a .java file -->
+                            <button class="flex items-center space-x-2 px-3 py-1.5 bg-edu-blue text-white rounded-lg hover:bg-blue-700 transition-colors" data-event="click:downloadCode">
+                                <i class="fas fa-download text-sm"></i>
+                                <span class="text-sm font-medium">Download</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- @FUNCTIONALITY: This should implement syntax highlighting for Java using CodeMirror or similar -->
+                        <textarea 
+                            class="w-full h-96 font-mono text-sm bg-gray-50 border border-gray-200 rounded-lg p-4 focus:ring-2 focus:ring-edu-blue focus:border-transparent resize-none"
+                            placeholder="// Write your Student class here
+public class Student {
+    // Add your attributes and methods here
+    
+}"
+                            data-mock="true"
+                            data-implementation="Use CodeMirror for syntax highlighting and auto-completion"
+                        >public class Student {
+    // Your code here - create attributes and methods
+    
+}</textarea>
+                        
+                        <!-- Error/Success Messages -->
+                        <!-- @STATE: feedback:object = null -->
+                        <div class="mt-4 hidden" data-bind="feedback.visible" data-mock="true">
+                            <div class="flex items-start space-x-3 p-4 bg-red-50 border border-red-200 rounded-lg">
+                                <i class="fas fa-exclamation-triangle text-red-500 mt-1"></i>
+                                <div>
+                                    <h4 class="font-medium text-red-900">Gentle Correction Needed</h4>
+                                    <p class="text-sm text-red-800 mt-1" data-bind="feedback.message">Don't worry! Remember to declare your class attributes as private. This is called "encapsulation" - it's one of the key principles of OOP that helps protect your data.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 hidden" data-bind="success.visible" data-mock="true">
+                            <div class="flex items-start space-x-3 p-4 bg-green-50 border border-green-200 rounded-lg">
+                                <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                <div>
+                                    <h4 class="font-medium text-green-900">Great Job! 🎉</h4>
+                                    <p class="text-sm text-green-800 mt-1">Your code looks perfect! Try modifying the student details or adding more methods to explore OOP further.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: CodeEditor -->
+
+                <!-- Output Panel -->
+                <!-- @COMPONENT: OutputPanel [execution results, console output] -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-terminal text-edu-blue"></i>
+                            <h3 class="font-semibold text-gray-900">Output Console</h3>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <!-- @STATE: isRunning:boolean = false -->
+                            <div class="hidden" data-bind="isRunning">
+                                <div class="flex items-center space-x-2 text-edu-blue">
+                                    <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-edu-blue"></div>
+                                    <span class="text-sm">Running...</span>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600 transition-colors" data-event="click:clearOutput">
+                                <i class="fas fa-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- @STATE: output:string = "" -->
+                        <div class="bg-gray-900 rounded-lg p-4 font-mono text-sm min-h-32" data-bind="output">
+                            <div class="text-green-400">$ java Student</div>
+                            <div class="text-white mt-2 space-y-1" data-mock="true">
+                                <div>Student Name: Jastine Gatdula</div>
+                                <div>Age: 24</div>
+                                <div>Course: BSIT</div>
+                            </div>
+                            <div class="text-green-400 mt-2">
+                                <span class="animate-pulse">_</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Success Validation -->
+                        <div class="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span class="font-medium text-green-900">Output matches expected result!</span>
+                            </div>
+                            <p class="text-sm text-green-800 mt-1">Excellent work! Your Student class is working perfectly. You've successfully created your first Java OOP program!</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: OutputPanel -->
+
+                <!-- Step-by-Step Guide -->
+                <!-- @COMPONENT: StepGuide [interactive checklist, hints] -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-list-check text-edu-blue"></i>
+                        <h3 class="font-semibold text-gray-900">Step-by-Step Checklist</h3>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- @MAP: steps.map((step, index) => ( -->
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-6 h-6 bg-edu-green rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Step 1: Create the class structure</p>
+                                <p class="text-xs text-edu-gray mt-1">Declare your public class Student with opening and closing braces</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center mt-1">
+                                <span class="text-gray-500 text-xs font-medium">2</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-700">Step 2: Add private attributes</p>
+                                <p class="text-xs text-edu-gray mt-1">Add name (String), age (int), and course (String) as private variables</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center mt-1">
+                                <span class="text-gray-500 text-xs font-medium">3</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-700">Step 3: Create displayInfo() method</p>
+                                <p class="text-xs text-edu-gray mt-1">Write a public method that prints the student information</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center mt-1">
+                                <span class="text-gray-500 text-xs font-medium">4</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-700">Step 4: Add main() method</p>
+                                <p class="text-xs text-edu-gray mt-1">Create object, assign values, and call displayInfo()</p>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                    
+                    <!-- Hint Button -->
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <button class="flex items-center space-x-2 text-edu-blue hover:text-blue-700 transition-colors" data-event="click:showHint">
+                            <i class="fas fa-lightbulb"></i>
+                            <span class="text-sm font-medium">Need a hint? Click here!</span>
+                        </button>
+                        
+                        <!-- @STATE: hintVisible:boolean = false -->
+                        <div class="hidden mt-3 p-4 bg-blue-50 border border-blue-200 rounded-lg" data-bind="hintVisible">
+                            <h4 class="font-medium text-blue-900 mb-2">💡 Hint</h4>
+                            <div class="text-sm text-blue-800 font-mono bg-blue-100 p-3 rounded">
+                                <div>public class Student {</div>
+                                <div class="ml-4">private String name;</div>
+                                <div class="ml-4">private int age;</div>
+                                <div class="ml-4">// Add your methods here...</div>
+                                <div>}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StepGuide -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <!-- @COMPONENT: FloatingHelp [contextual help, tooltips] -->
+    <div class="fixed bottom-6 right-6">
+        <button class="w-14 h-14 bg-edu-blue text-white rounded-full shadow-lg hover:bg-blue-700 transition-all hover:scale-105 flex items-center justify-center" data-event="click:toggleHelp">
+            <i class="fas fa-question text-xl"></i>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: FloatingHelp -->
+
+    <script>
+    // TODO: Implement code editor functionality with syntax highlighting
+    // TODO: Implement real-time Java code validation and execution
+    // TODO: Implement file download functionality for .java files
+    // TODO: Implement progress tracking and step completion
+    // TODO: Implement contextual help and hint system
+    
+    (function() {
+        // Simple demo functionality for the mockup
+        const runButton = document.querySelector('[data-event="click:runCode"]');
+        const downloadButton = document.querySelector('[data-event="click:downloadCode"]');
+        const hintButton = document.querySelector('[data-event="click:showHint"]');
+        
+        if (runButton) {
+            runButton.addEventListener('click', function() {
+                // TODO: Implement actual code compilation and execution
+                console.log('Run code functionality would be implemented here');
+            });
+        }
+        
+        if (downloadButton) {
+            downloadButton.addEventListener('click', function() {
+                // TODO: Implement Java file generation and download
+                console.log('Download functionality would be implemented here');
+            });
+        }
+        
+        if (hintButton) {
+            hintButton.addEventListener('click', function() {
+                // TODO: Implement hint visibility toggle
+                console.log('Hint functionality would be implemented here');
+            });
+        }
+    })();
+    </script>
+</body>
+</html>
